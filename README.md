@@ -1,70 +1,144 @@
-# Getting Started with Create React App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
-## Available Scripts
+# ♻️ KADHAM: Blockchain Waste-to-Reward System
 
-In the project directory, you can run:
+**KADHAM** is a Decentralized Application (DApp) that leverages Blockchain technology to transform waste management into a rewarding economy. Users earn **GreenBonusCoin (GBC)** tokens for recycling, which in turn grants them discounts on eco-friendly products.
 
-### `npm start`
+---
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## 🚀 Key Features
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+* **Smart Waste Classification:** Automated rewards based on the type of waste (Plastic, Paper, Metal).
+* **Tokenized Economy:** Uses a custom ERC-20 token (**GBC**) for rewards.
+* **Dynamic Discounting:** Users holding a specific threshold of tokens (10 GBC) receive a **1% discount** on ETH purchases.
+* **Transparent Ledger:** All transactions, rewards, and purchases are verifiable on the **Sepolia Testnet**.
 
-### `npm test`
+---
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 🏗 Project Architecture
 
-### `npm run build`
+The project is divided into two main parts:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+1. **Backend (Hardhat):** Solidity smart contracts deployed on Ethereum.
+2. **Frontend (React):** A user-friendly interface that interacts with the blockchain via `ethers.js`.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+---
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 🛠 Tech Stack
 
-### `npm run eject`
+* **Blockchain:** Ethereum (Sepolia Testnet)
+* **Smart Contracts:** Solidity ^0.8.20
+* **Libraries:** OpenZeppelin (ERC-20 & Ownable)
+* **Development Framework:** Hardhat
+* **Frontend:** React.js
+* **Provider:** Alchemy
+* **Wallet:** MetaMask
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+---
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## 📂 Folder Structure
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```text
+green-bonus-project/
+├── contracts/             # Solidity Smart Contracts
+│   ├── GreenBonusCoin.sol # ERC-20 Token Contract
+│   └── WasteRewardSystem.sol # Logic & Store Contract
+├── scripts/               # Deployment scripts
+├── frontend/              # React Application
+│   └── src/
+│       └── App.js         # UI & Ethers.js integration
+├── .env                   # Environment variables (Private)
+└── hardhat.config.js      # Hardhat configuration
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```
 
-## Learn More
+---
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## How to Run the Project
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### 1. Prerequisites
 
-### Code Splitting
+* Node.js installed.
+* MetaMask extension in your browser.
+* Alchemy/Infura account for Sepolia RPC URL.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### 2. Backend Setup
 
-### Analyzing the Bundle Size
+1. Open terminal in the root folder:
+```bash
+npm install
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+```
 
-### Making a Progressive Web App
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+2. Create a `.env` file and add your credentials:
+```text
+SEPOLIA_RPC_URL=your_alchemy_url
+PRIVATE_KEY=your_metamask_private_key
 
-### Advanced Configuration
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
 
-### Deployment
+3. Compile and Deploy:
+```bash
+npx hardhat compile
+npx hardhat run scripts/deploy.js --network sepolia
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+```
 
-### `npm run build` fails to minify
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+*Copy the **Token Address** and **System Address** printed in the terminal.*
+
+### 3. Frontend Setup
+
+1. Navigate to the frontend folder:
+```bash
+cd frontend
+npm install
+
+```
+
+
+2. Open `src/App.js` and paste your contract addresses:
+```javascript
+const TOKEN_ADDRESS = "YOUR_DEPLOYED_TOKEN_ADDRESS";
+const SYSTEM_ADDRESS = "YOUR_DEPLOYED_SYSTEM_ADDRESS";
+
+```
+
+
+3. Start the application:
+```bash
+npm start
+
+```
+
+
+*The app will open at `http://localhost:3000`.*
+
+---
+
+## ⚖️ Reward & Pricing Logic
+
+| Waste Type | Reward Amount |
+| --- | --- |
+| 🧴 Plastic | 5 GBC |
+| 📄 Paper | 2 GBC |
+| 🛠 Metal | 10 GBC |
+
+* **Product Base Price:** 0.05 ETH
+* **VIP Perk:** If GBC Balance , Price = 0.0495 ETH (1% Discount).
+
+---
+
+## 🛠 Common Fixes
+
+* **Authentication Error:** Ensure your Alchemy URL in `.env` includes the full key.
+* **Gas Error:** Ensure your wallet has Sepolia ETH from a faucet.
+* **Unused Var Warnings:** These do not affect functionality; the app will still compile and run.
+
+
+
+### Final Next Step
+
+Would you like me to help you create a **slide deck content** for your presentation tomorrow based on this README?
